@@ -42,11 +42,8 @@ public class OrganizerDao {
 		organizerRepository.delete(organizer);		
 	}
 
-	public Page<Organizer> getOrganizerByPaginationAndSorting(Integer pageno,Integer pagesize,String field){
-        Page<Organizer> li=organizerRepository.findAll(PageRequest.of(pageno, pagesize,Sort.by(field).ascending()));
-        if(!li.isEmpty())
-            return li;
-        throw new NoRecordFoundException(" No records available in database table");    
+	public Page<Organizer> getOrganizerByPaginationAndSorting(Integer pageNumber,Integer pageSize,String field){
+        return organizerRepository.findAll(PageRequest.of(pageNumber, pageSize,Sort.by(field).ascending()));
     }
 
 }

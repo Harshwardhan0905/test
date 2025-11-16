@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.jsp.spring_boot_project.spring_boot_project.DTOlayer.ResponseStructure;
 import com.jsp.spring_boot_project.spring_boot_project.Entity.Registration;
-import com.jsp.spring_boot_project.spring_boot_project.Repositorylayer.RegistrationRepository;
 import com.jsp.spring_boot_project.spring_boot_project.Servicelayer.RegistrationSerivice;
 
 @RestController
@@ -29,9 +28,8 @@ public class RegistrationController {
 	private RegistrationSerivice registrationService;
 	
 	@PostMapping()
-	public ResponseEntity<Registration> saveRegistration(@RequestBody Registration registration){
-		registrationService.saveRegistration(registration);
-		return new ResponseEntity<Registration>(HttpStatus.CREATED);
+	public ResponseEntity<ResponseStructure<Registration>> saveRegistration(@RequestBody Registration registration){
+		return registrationService.saveRegistration(registration);
 	}
 	
 	@GetMapping()

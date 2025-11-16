@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.jsp.spring_boot_project.spring_boot_project.DTOlayer.ResponseStructure;
+import com.jsp.spring_boot_project.spring_boot_project.Entity.Attendee;
 import com.jsp.spring_boot_project.spring_boot_project.Entity.Event;
 import com.jsp.spring_boot_project.spring_boot_project.Entity.Registration;
 import com.jsp.spring_boot_project.spring_boot_project.Repositorylayer.EventRepository;
@@ -59,7 +60,7 @@ public class EventContoller {
 	}
 	
 	@GetMapping("/eventid/{eventid}")
-	public ResponseEntity<ResponseStructure<List<Event>>> getAttendeeByEventId(@PathVariable Integer id){
+	public ResponseEntity<ResponseStructure<List<Attendee>>> getAttendeeByEventId(@PathVariable Integer id){
 		return eventService.getAttendeeByEventId(id);
 	}
 	
@@ -69,7 +70,7 @@ public class EventContoller {
 	}
 	
 	@GetMapping("/pages/{pageNumber}/{pageSize}/{field}")
-	public ResponseEntity<ResponseStructure<Page<Event>>> getEventByPaginationAndSorting(@PathVariable Integer pageNumber, @PathVariable Integer pageSize,String field) {
+	public ResponseEntity<ResponseStructure<Page<Event>>> getEventByPaginationAndSorting(@PathVariable Integer pageNumber, @PathVariable Integer pageSize,@PathVariable String field) {
 		return eventService.getEventByPaginationAndSorting(pageNumber, pageSize,field);
 	}
 	

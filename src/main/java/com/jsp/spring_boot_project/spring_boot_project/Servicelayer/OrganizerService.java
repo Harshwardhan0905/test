@@ -33,16 +33,10 @@ public class OrganizerService {
 		
 		//update 
 		public ResponseEntity<ResponseStructure<Organizer>> updateOrganizer(Organizer organizer) {
-//			Optional<Organizer> opt = organizerDao.findById(organizer.getId());
 			ResponseStructure<Organizer> response = new ResponseStructure<Organizer>();
 			response.setStatusCode(HttpStatus.FOUND.value());
 			response.setMessage("Organizer records are update");
 			response.setData(organizerDao.updateOrganizer(organizer));
-//			if (opt.isPresent()) {
-//				Organizer saved = organizerDao.saveOrganizer(organizer);
-//				response.setData(saved);
-//			}
-//			return null;
 			return new ResponseEntity<ResponseStructure<Organizer>>(response, HttpStatus.FOUND);
 		}
 		

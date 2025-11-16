@@ -115,7 +115,8 @@ public class VenueService {
 				response.setData(page);
 				return new ResponseEntity<ResponseStructure<Page<Venue>>>(response,HttpStatus.OK);}
 			else {
-			 throw new NoRecordFoundException("No Record found");}
+			 throw new NoRecordFoundException("No Record found");
+			 }
 		}
 
 }

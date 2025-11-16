@@ -58,8 +58,8 @@ public class AttendeeDao {
    	}
 
 	//pagination and sorting
-	public Page<Attendee> getAttendeeByPaginationAndSorting(Integer pageno,Integer pagesize,String field){
-        return attendeeRepository.findAll(PageRequest.of(pageno, pagesize,Sort.by(field).ascending()));    
+	public Page<Attendee> getAttendeeByPaginationAndSorting(Integer pageNumber,Integer pageSize,String field){
+        return attendeeRepository.findAll(PageRequest.of(pageNumber, pageSize,Sort.by(field).ascending()));    
     }
 
 	public Optional<Attendee> findById(Integer id) {

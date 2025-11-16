@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 
 import com.jsp.spring_boot_project.spring_boot_project.DTOlayer.ResponseStructure;
+import com.jsp.spring_boot_project.spring_boot_project.Entity.Attendee;
 import com.jsp.spring_boot_project.spring_boot_project.Entity.Event;
 import com.jsp.spring_boot_project.spring_boot_project.Exceptionlayer.IdNotFoundException;
 import com.jsp.spring_boot_project.spring_boot_project.Exceptionlayer.NoRecordFoundException;
@@ -46,7 +47,7 @@ public class EventDao {
 		return eventRepository.findEventByOrganizerId(id);
 	}
 
-	public List<Event> getAttendeeByEventId(Integer id) {
+	public List<Attendee> getAttendeeByEventId(Integer id) {
 		return eventRepository.findAttendeeByEventId(id);
 	}
 	

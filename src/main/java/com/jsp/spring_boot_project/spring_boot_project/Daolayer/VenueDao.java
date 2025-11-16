@@ -49,9 +49,9 @@ public class VenueDao {
 	}
 	
 	//pagination and sorting
-			public Page<Venue> getVenueByPaginationAndSorting(Integer pageNumber,Integer pageSize,String field){
-		        return venueRepository.findAll(PageRequest.of(pageNumber, pageSize,Sort.by(field).ascending())); 
-		    }
+	public Page<Venue> getVenueByPaginationAndSorting(Integer pageNumber,Integer pageSize,String field){
+		return venueRepository.findAll(PageRequest.of(pageNumber, pageSize,Sort.by(field).ascending())); 
+	}
 
 	
 }

@@ -28,7 +28,7 @@ public interface EventRepository extends JpaRepository<Event, Integer> {
 		
 		//get attendee by event id
 		@Query("select r.attendee from Registration r where r.event.id=:eventid")
-		List<Event> findAttendeeByEventId(Integer eventid);
+		List<Attendee> findAttendeeByEventId(Integer eventid);
 		
 		//get event by organizer id
 		@Query("select e from Event e where e.organizer.id=:organizerId")
